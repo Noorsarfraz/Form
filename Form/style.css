@@ -1,0 +1,203 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #1B2430;
+    background-image:
+        radial-gradient(circle at 15% 20%, rgba(201,162,39,0.12), transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(201,162,39,0.09), transparent 45%),
+        linear-gradient(180deg, #1B2430 0%, #161D28 100%);
+    padding: 24px;
+}
+
+.card {
+    background: #F2F4F3;
+    padding: 42px 38px;
+    border-radius: 12px;
+    border-top: 3px solid #C9A227;
+    box-shadow:
+        0 30px 60px rgba(0,0,0,0.38),
+        0 1px 0 rgba(255,255,255,0.04) inset;
+    width: 100%;
+    max-width: 380px;
+    animation: rise 0.5s ease both;
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #A9840F;
+    font-weight: 600;
+    margin: 0 0 6px;
+    text-align: center;
+}
+
+h1, h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 28px;
+    color: #1B2430;
+    text-align: center;
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+}
+
+form { margin-top: 20px; }
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #2C3644;
+    margin: 14px 0 6px;
+}
+
+input {
+    width: 100%;
+    padding: 12px 14px;
+    margin: 6px 0;
+    border: 1.5px solid #D7DAD8;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14.5px;
+    background: #fff;
+    color: #1B2430;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: #C9A227;
+    box-shadow: 0 0 0 3px rgba(201,162,39,0.16);
+}
+
+input.invalid { border-color: #C0392B; }
+input.valid { border-color: #2E7D32; }
+input::placeholder { color: #9AA0A8; }
+
+button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 13px;
+    background: #1B2430;
+    border: none;
+    color: #F2F4F3;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.01em;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+button:hover { background: #2C3644; box-shadow: 0 6px 16px rgba(0,0,0,0.18); }
+button:active { transform: translateY(1px); box-shadow: none; }
+button:focus-visible { outline: 2px solid #C9A227; outline-offset: 2px; }
+button:disabled {
+    background: #B7BCC2;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.msg {
+    font-size: 13px;
+    text-align: center;
+    margin: 8px 0;
+    min-height: 16px;
+}
+
+.msg.error {
+    color: #C0392B;
+    background: #FBEAE8;
+    padding: 10px 12px;
+    border-radius: 8px;
+}
+
+.msg.success {
+    color: #2E7D32;
+    background: #E8F3E8;
+    padding: 10px 12px;
+    border-radius: 8px;
+}
+
+/* inline field hints (e.g. live email check) don't need the pill background */
+#emailMsg.msg.error,
+#emailMsg.msg.success {
+    background: none;
+    padding: 0;
+    text-align: left;
+}
+
+p.switch {
+    text-align: center;
+    font-size: 13.5px;
+    color: #5B6472;
+    margin: 22px 0 0;
+}
+
+p.switch a {
+    color: #A9840F;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+p.switch a:hover { text-decoration: underline; }
+
+/* ---- Home page ---- */
+.home-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+a.logout-btn {
+    display: inline-block;
+    margin-top: 26px;
+    padding: 11px 26px;
+    background: #1B2430;
+    color: #F2F4F3;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.15s ease;
+}
+
+a.logout-btn:hover { background: #2C3644; }
+
+.welcome-panel {
+    margin-top: 18px;
+    padding: 18px;
+    background: #fff;
+    border-radius: 8px;
+    border-left: 3px solid #C9A227;
+    text-align: left;
+}
+
+.welcome-panel p {
+    text-align: left;
+    margin: 0 0 8px;
+    color: #5B6472;
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+@media (max-width: 420px) {
+    .card { padding: 32px 24px; }
+    h1, h2 { font-size: 24px; }
+}
